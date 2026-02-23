@@ -96,12 +96,27 @@ a:hover{ text-decoration: underline; text-underline-offset: 3px; }
 
 .mobile{
   display:none;
-  padding: 12px 22px 18px;
+  padding: 0 22px;
   border-top: 1px solid var(--line);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .35s ease, opacity .25s ease, padding .35s ease;
+  background: rgba(0,0,0,.45);
+}
+:root[data-theme="light"] .mobile{
+  background: rgba(247,248,252,.85);
+}
+.mobile--open{
+  max-height: 500px;
+  opacity: 1;
+  padding: 12px 22px 18px;
 }
 .mobile a{
-  display:block;
-  padding: 12px 6px;
+  display:flex;
+  align-items:center;
+  min-height: 44px;
+  padding: 10px 8px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -265,6 +280,12 @@ h1{
   .nav__links{ display:none; }
   .nav__burger{ display:inline-flex; }
   .mobile{ display:block; }
+
+  /* Touch targets and spacing */
+  .btn, .nav__links a, .mobile a { min-height: 44px; min-width: 44px; }
+  .skills .chip { min-height: 36px; padding: 8px 14px; }
+  .section { padding: 32px 0; }
+  .card { padding: 16px; }
 }
 
 
@@ -467,3 +488,58 @@ h1{
   .lanes__head .lanes__coltitle:last-child{ display:none; }
 }
 
+
+/* Inline year labels: hidden on desktop, shown on mobile */
+.year-label--inline {
+  display: none;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 8px 0 4px;
+  grid-column: 1 / -1;
+}
+
+/* Inline lane labels: hidden on desktop, shown on mobile */
+.lane-label--inline {
+  display: none;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 0 2px;
+}
+
+/* ── Tablet skills grid (641–920px) ── */
+@media (min-width: 641px) and (max-width: 920px) {
+  .skills { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── 640px mobile breakpoint ── */
+@media (max-width: 640px){
+  .hero__grid{ grid-template-columns: 1fr; }
+  h1{ font-size: clamp(24px, 7vw, 32px); }
+  .hero__cta{ flex-direction: column; }
+  .hero__cta .btn{ width: 100%; }
+  .hero__meta{ flex-wrap: wrap; }
+
+  /* Timeline mobile */
+  .year-timeline { grid-template-columns: 1fr; }
+  .year-rail { display: none; }
+  .year-label--inline { display: block; }
+  .lanes__head { display: none; }
+  .year-row { grid-template-columns: 1fr; }
+  .lane-card { padding: 12px; font-size: 14px; }
+  .lane-label--inline { display: block; }
+
+  /* Font size and readability */
+  body { font-size: 15px; line-height: 1.6; }
+  .section__head h2 { font-size: 22px; }
+  .card h3 { font-size: 16px; }
+
+  /* Grid collapse */
+  .grid { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; }
+}
