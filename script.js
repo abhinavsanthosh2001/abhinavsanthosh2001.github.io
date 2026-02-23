@@ -25,17 +25,40 @@ toggle?.addEventListener("click", () => {
 const burger = document.getElementById("burger");
 const mobileNav = document.getElementById("mobileNav");
 
+function openMobileNav() {
+  mobileNav.hidden = false;
+  burger.setAttribute("aria-expanded", "true");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      mobileNav.classList.add("mobile--open");
+    });
+  });
+}
+
+function closeMobileNav() {
+  burger.setAttribute("aria-expanded", "false");
+  mobileNav.classList.remove("mobile--open");
+}
+
 burger?.addEventListener("click", () => {
   const expanded = burger.getAttribute("aria-expanded") === "true";
-  burger.setAttribute("aria-expanded", String(!expanded));
-  mobileNav.hidden = expanded;
+  if (expanded) {
+    closeMobileNav();
+  } else {
+    openMobileNav();
+  }
 });
 
-// Close mobile menu on click
+mobileNav?.addEventListener("transitionend", () => {
+  if (!mobileNav.classList.contains("mobile--open")) {
+    mobileNav.hidden = true;
+  }
+});
+
+// Close mobile menu on link click
 mobileNav?.querySelectorAll("a").forEach(a => {
   a.addEventListener("click", () => {
-    burger.setAttribute("aria-expanded", "false");
-    mobileNav.hidden = true;
+    closeMobileNav();
   });
 });
 
